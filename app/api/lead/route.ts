@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
 const MAX_FILES = 5;
@@ -21,7 +22,7 @@ async function telegram(token: string, method: string, body: FormData | Record<s
     body: body instanceof FormData ? body : JSON.stringify(body),
     headers: body instanceof FormData ? undefined : { 'Content-Type': 'application/json' },
     cache: 'no-store',
-    signal: AbortSignal.timeout(25000),
+    signal: AbortSignal.timeout(20000),
   });
   const result = await response.json().catch(() => null);
   if (!response.ok || !result?.ok) throw new Error(result?.description || `Telegram API error ${response.status}`);
@@ -49,11 +50,20 @@ export async function POST(request: Request) {
     }
 
     await telegram(token, 'sendMessage', { chat_id: chatId, text: ['НОВАЯ ЗАЯВКА С САЙТА «КАМИНСКИЙ»', '', `Имя: ${name}`, `Телефон: ${phone}`, `Услуга: ${service}`, `Описание: ${message || 'Не указано'}`, `Фотографий: ${photos.length}`].join('\n') });
-    for (let i = 0; i < photos.length; i++) {
+    if (photos.length === 1) {
       const body = new FormData();
       body.append('chat_id', chatId);
-      body.append('photo', photos[i], photos[i].name || `photo-${i + 1}.jpg`);
+      body.append('photo', photos[0], photos[0].name || 'photo-1.jpg');
       await telegram(token, 'sendPhoto', body);
+    } else if (photos.length > 1) {
+      const body = new FormData();
+      body.append('chat_id', chatId);
+      body.append('media', JSON.stringify(photos.map((photo, index) => ({
+        type: 'photo',
+        media: `attach://photo${index}`,
+      }))));
+      photos.forEach((photo, index) => body.append(`photo${index}`, photo, photo.name || `photo-${index + 1}.jpg`));
+      await telegram(token, 'sendMediaGroup', body);
     }
     return NextResponse.json({ ok: true });
   } catch (error) {
