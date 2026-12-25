@@ -8,7 +8,32 @@ const services=[
 ];
 export default function Home(){
  const [busy,setBusy]=useState(false),[result,setResult]=useState('');
- async function send(e:FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setResult('');const form=e.currentTarget;try{const response=await fetch('/api/lead',{method:'POST',body:new FormData(form)});const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось отправить заявку');setResult('Заявка отправлена. Алексей свяжется с вами.');form.reset()}catch(error){setResult(error instanceof Error?error.message:'Ошибка отправки')}finally{setBusy(false)}}
+ async function send(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();
+  setBusy(true);
+  setResult('');
+  const form=e.currentTarget;
+  const data=new FormData(form);
+  const name=String(data.get('name')||'').trim();
+  const phone=String(data.get('phone')||'').trim();
+  const service=String(data.get('service')||'').trim();
+  const message=String(data.get('message')||'').trim();
+  const photos=(data.getAll('photos') as File[]).filter(file=>file.size>0);
+  if(photos.length>5){setResult('Можно приложить не более 5 фотографий.');setBusy(false);return}
+  const text=['Здравствуйте! Хочу оставить заявку на реставрацию.','',`Имя: ${name}`,`Телефон: ${phone}`,`Что нужно восстановить: ${service}`,`Описание: ${message||'Не указано'}`,`Фотографий: ${photos.length}`].join('\\n');
+  try{
+    if(photos.length && typeof navigator.share==='function' && typeof navigator.canShare==='function' && navigator.canShare({files:photos})){
+      await navigator.share({title:'Заявка на реставрацию',text,files:photos});
+      setResult('Меню отправки открыто. Выберите WhatsApp и отправьте заявку Алексею.');
+    }else{
+      window.location.href='https://wa.me/79268875516?text='+encodeURIComponent(text);
+      setResult(photos.length?'Открылся WhatsApp с текстом заявки. Прикрепите выбранные фотографии в чате и нажмите «Отправить».':'Открылся WhatsApp с заполненной заявкой. Нажмите «Отправить».');
+    }
+  }catch(error){
+    if(error instanceof Error && error.name==='AbortError'){setResult('Отправка отменена. Данные формы сохранены.');}
+    else{window.location.href='https://wa.me/79268875516?text='+encodeURIComponent(text);setResult('Открылся WhatsApp. Если фотографии не добавились автоматически, прикрепите их в чате.');}
+  }finally{setBusy(false)}
+}
  return <main id="top">
   <header className="site-header"><a className="wordmark" href="#top"><span>КАМИНСКИЙ</span><small>Алексей Евгеньевич</small></a><span className="brand-divider"/><span className="brand-description">Реставрация<br/>и восстановление<br/>поверхностей</span><nav><a href="#services">Услуги</a><a href="#works">Портфолио</a><a href="#cost">Стоимость</a><a href="#reviews">Отзывы</a><a href="#master">О мастере</a><a href="#contact">Контакты</a></nav><div className="header-contact"><a className="social-icon" href="https://wa.me/79268875516" aria-label="WhatsApp" target="_blank" rel="noreferrer">➤</a><div><a className="header-tg" href="https://wa.me/79268875516" target="_blank" rel="noreferrer">Написать мастеру</a><small>WhatsApp · Москва и МО</small></div></div></header>
   <section className="hero">
