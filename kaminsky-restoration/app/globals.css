@@ -6,3 +6,39 @@
 
 .doors-section{padding:88px 8%;display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:start;background:#f3eee5}.doors-heading h2{font:500 clamp(42px,4vw,58px)/1.08 var(--serif);letter-spacing:-.03em;margin:0 0 20px;color:var(--ink)}.doors-heading h2 em{font-style:italic;color:#a27c4f}.doors-heading>p:not(.eyebrow){font-size:14px;line-height:1.85;color:#64594d;margin:0 0 25px;max-width:470px}.doors-heading .button{margin-top:5px}.doors-content h3{font:500 25px var(--serif);margin:0 0 18px}.doors-content ul{list-style:none;padding:0;margin:0}.doors-content li{position:relative;padding:0 0 15px 25px;margin-bottom:14px;border-bottom:1px solid #d9cdbd;font-size:14px;line-height:1.6;color:#4b4238}.doors-content li:before{content:'◇';position:absolute;left:0;top:0;color:#a27c4f;font-size:17px}.doors-note{margin-top:28px;padding:22px 24px;background:#e8dfd2;border-left:2px solid #a98960}.doors-note b{font:600 16px var(--serif)}.doors-note p{font-size:13px;line-height:1.75;color:#64594d;margin:9px 0 0}
 @media(max-width:760px){.doors-section{padding:62px 6%;grid-template-columns:1fr;gap:28px}.doors-heading h2{font-size:44px}.doors-content h3{font-size:22px}.doors-content li{font-size:13px}}
+
+
+/* Mobile layout refinement: keep navigation and the full portrait inside the viewport. */
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  .site-header{width:100%;padding:12px 4%;row-gap:8px}
+  .wordmark span{font-size:clamp(19px,5.4vw,23px)}
+  .wordmark small{font-size:clamp(12px,3.4vw,14px)}
+  .header-contact{gap:7px}
+  .header-contact>div{max-width:112px}
+  .header-tg{font-size:10px;white-space:normal;line-height:1.25}
+  .header-contact small{font-size:9px}
+  .site-header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));order:3;flex:0 0 100%;width:100%;overflow:visible;white-space:normal;gap:10px 8px;padding:10px 0 5px}
+  .site-header nav a{font-size:11px;text-align:center;white-space:nowrap}
+  .hero{width:100%;padding-left:5%;padding-right:5%;overflow:hidden}
+  .hero h1{font-size:clamp(34px,8.5vw,50px);overflow-wrap:anywhere}
+  .hero-portrait{width:100%;height:auto;aspect-ratio:1/1;max-height:520px;overflow:hidden;margin:0 auto}
+  .hero-portrait img{width:100%;height:100%;object-fit:contain;object-position:center center}
+  .hero-portrait:after{display:none}
+  .hero-actions .button{flex:1 1 100%;width:100%}
+  .service-cards{width:100%;min-width:0}
+  .service-card{min-width:0}
+  .about-strip,.detail-section,.reviews-section,.portfolio-section,.doors-section,.contact-section{width:100%;min-width:0}
+  .lead-form{min-width:0}
+  footer{width:100%;min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:390px){
+  .site-header{padding-left:4%;padding-right:4%}
+  .wordmark span{font-size:19px}
+  .wordmark small{font-size:12px}
+  .social-icon{width:27px;height:27px}
+  .header-contact>div{max-width:100px}
+  .hero-benefits{gap:12px}
+  .hero-benefits>div{font-size:11px}
+  .hero h1{font-size:34px}
+}
