@@ -14,7 +14,7 @@ export default function Home(){
   <section className="hero">
    <div className="hero-copy"><p className="eyebrow">ПРОФЕССИОНАЛЬНАЯ РЕСТАВРАЦИЯ</p><h1>Дерево <i>·</i> Мебель <i>·</i><br/>Камень <i>·</i> Плитка</h1><p className="hero-subtitle">Восстанавливаю внешний вид и функциональность изделий без замены – аккуратно и с вниманием к деталям.</p>
     <div className="hero-benefits"><div><span className="benefit-icon">♧</span><span>Экономия<br/>на полной замене</span></div><div><span className="benefit-icon">♢</span><span>Локальная<br/>реставрация</span></div><div><span className="benefit-icon">◷</span><span>Выезд по Москве<br/>и области</span></div></div>
-    <div className="hero-actions"><a className="button button-gold" href="#contact"><span>▣</span> Отправить фото на оценку</a><a className="button button-outline" href="https://t.me/kaminskyrestores" target="_blank" rel="noreferrer">Получить консультацию</a></div>
+    <div className="hero-actions"><a className="button button-gold" href="#contact"><span>▣</span> Отправить фото на оценку</a><a className="button button-outline" href="tel:+79268875516">Получить консультацию</a></div>
    </div>
    <div className="hero-portrait"><img src="/alexey-kaminsky-v2.webp" alt="Алексей Евгеньевич Каминский, мастер-реставратор"/></div>
    <div className="service-cards" id="services">{services.map(s=><a className="service-card" href={s.id==='wood'?'#doors':'#contact'} key={s.id} style={{backgroundImage:'linear-gradient(0deg,rgba(13,10,7,.88),rgba(13,10,7,.08)),url('+s.image+')'}}><span className="service-card-title">{s.title}</span><span className="service-card-detail">{s.detail}</span><span className="service-arrow">↗</span></a>)}</div>
