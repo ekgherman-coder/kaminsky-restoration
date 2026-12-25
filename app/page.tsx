@@ -1,5 +1,5 @@
 'use client';
-import {useState} from 'react';
+import {useState, type FormEvent} from 'react';
 const services=[
  {id:'wood',title:'Реставрация дерева',detail:'Полы, двери, лестницы, столешницы',image:'/wood-card.webp'},
  {id:'furniture',title:'Реставрация мебели',detail:'Столы, стулья, шкафы, фасады',image:'/furniture-card.webp'},
@@ -8,7 +8,7 @@ const services=[
 ];
 export default function Home(){
  const [busy,setBusy]=useState(false),[result,setResult]=useState('');
- async function send(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setResult('');const form=e.currentTarget;try{const response=await fetch('/api/lead',{method:'POST',body:new FormData(form)});const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось отправить заявку');setResult('Заявка отправлена. Алексей свяжется с вами.');form.reset()}catch(error){setResult(error instanceof Error?error.message:'Ошибка отправки')}finally{setBusy(false)}}
+ async function send(e:FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setResult('');const form=e.currentTarget;try{const response=await fetch('/api/lead',{method:'POST',body:new FormData(form)});const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось отправить заявку');setResult('Заявка отправлена. Алексей свяжется с вами.');form.reset()}catch(error){setResult(error instanceof Error?error.message:'Ошибка отправки')}finally{setBusy(false)}}
  return <main id="top">
   <header className="site-header"><a className="wordmark" href="#top"><span>КАМИНСКИЙ</span><small>Алексей Евгеньевич</small></a><span className="brand-divider"/><span className="brand-description">Реставрация<br/>и восстановление<br/>поверхностей</span><nav><a href="#services">Услуги</a><a href="#works">Портфолио</a><a href="#cost">Стоимость</a><a href="#reviews">Отзывы</a><a href="#master">О мастере</a><a href="#contact">Контакты</a></nav><div className="header-contact"><a className="social-icon" href="https://t.me/kaminskyrestores" aria-label="Telegram" target="_blank" rel="noreferrer">➤</a><div><a className="header-tg" href="https://t.me/kaminskyrestores" target="_blank" rel="noreferrer">Написать мастеру</a><small>Москва и МО</small></div></div></header>
   <section className="hero">
