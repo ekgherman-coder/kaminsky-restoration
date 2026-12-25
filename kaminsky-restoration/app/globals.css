@@ -42,3 +42,12 @@
   .hero-benefits>div{font-size:11px}
   .hero h1{font-size:34px}
 }
+
+.contact-links{display:grid;gap:12px;margin-top:30px;max-width:390px}
+.contact-link{display:flex;align-items:center;gap:15px;padding:13px 15px;border:1px solid #8e7655;border-radius:8px;color:#f4eee4;transition:background .2s,border-color .2s}
+.contact-link:hover{background:#ffffff0b;border-color:#e1c18f}
+.contact-link>span:first-child{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#e8d0a8;color:#21180e;font-size:20px;flex:0 0 38px}
+.contact-link small,.contact-link strong{display:block}
+.contact-link small{font-size:11px;color:#c9bba8;margin-bottom:3px}
+.contact-link strong{font-size:15px;font-weight:600;letter-spacing:.01em}
+@media(max-width:760px){.contact-links{max-width:none;margin-top:24px}.contact-link{padding:12px}.contact-link strong{font-size:14px}}
