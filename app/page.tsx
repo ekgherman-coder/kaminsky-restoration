@@ -1,5 +1,5 @@
 'use client';
-import {useState, type FormEvent} from 'react';
+import {useEffect, useState, type FormEvent} from 'react';
 const services=[
  {id:'wood',title:'Реставрация дерева',detail:'Полы, двери, лестницы, столешницы',image:'/wood-card.webp'},
  {id:'furniture',title:'Реставрация мебели',detail:'Столы, стулья, шкафы, фасады',image:'/furniture-card.webp'},
@@ -7,6 +7,7 @@ const services=[
  {id:'tile',title:'Реставрация плитки',detail:'Керамика, керамогранит, сколы',image:'/tile-card.webp'}
 ];
 export default function Home(){
+ useEffect(()=>{if('scrollRestoration' in window.history) window.history.scrollRestoration='manual'; window.scrollTo({top:0,left:0,behavior:'instant'});},[]);
  const [busy,setBusy]=useState(false),[result,setResult]=useState('');
  async function send(e:FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setResult('');const form=e.currentTarget;try{const response=await fetch('/api/lead',{method:'POST',body:new FormData(form)});const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось отправить заявку');setResult('Заявка отправлена. Алексей свяжется с вами.');form.reset()}catch(error){setResult(error instanceof Error?error.message:'Ошибка отправки')}finally{setBusy(false)}}
  return <main id="top">
