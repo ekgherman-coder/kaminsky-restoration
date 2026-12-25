@@ -68,3 +68,21 @@
  .contact-section .contact-method-copy strong{font-size:14px!important}
  .contact-section .contact-method-action{grid-column:2!important;font-size:10px!important;margin-top:-5px!important}
 }
+
+
+/* Distinctive premium presentation for the dedicated door-restoration direction */
+.doors-section{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 12% 18%,#47351e 0%,#282015 42%,#19150f 100%);color:#f4eee4;border-top:1px solid #b9935d;border-bottom:1px solid #b9935d;padding-top:100px;padding-bottom:100px}
+.doors-section:before{content:'ДВЕРИ';position:absolute;z-index:-1;right:3%;top:3%;font:500 clamp(90px,18vw,250px)/1 var(--serif);letter-spacing:-.06em;color:#ffffff08;pointer-events:none}
+.doors-heading h2{color:#f6eee2;font-size:clamp(48px,5vw,72px);margin:18px 0 24px}
+.doors-heading h2 em{color:#e0bb83}
+.doors-heading>p:not(.eyebrow){color:#d7c9b5;font-size:15px;max-width:500px}
+.doors-kicker{display:inline-flex;align-items:center;gap:12px;padding:10px 15px;border:1px solid #c9a36e;border-radius:2px;color:#edcf9f;background:#d0a76a14;font-size:10px;font-weight:700;letter-spacing:.24em}
+.doors-kicker:before{content:'';width:24px;height:1px;background:#d9b77f}
+.doors-content h3{color:#f2e7d6;font-size:28px}
+.doors-content li{color:#e2d7c7;border-color:#ffffff20}
+.doors-content li:before{color:#e3bd83}
+.doors-note{background:#30271b;border:1px solid #8b6b43;border-left:3px solid #d5ad76;color:#f5ead9}
+.doors-note b{color:#f3d4a3;font-size:18px}
+.doors-note p{color:#d7c9b5}
+.doors-heading .button{margin-top:8px}
+@media(max-width:760px){.doors-section{padding-top:64px;padding-bottom:64px}.doors-section:before{top:0;right:-5%;font-size:100px}.doors-heading h2{font-size:50px}.doors-kicker{font-size:9px;letter-spacing:.18em}}
